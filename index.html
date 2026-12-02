@@ -1,1 +1,204 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Ilman & Yani</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,serif;
+background:#f8f3ed;
+color:#51483d;
+text-align:center
+}
+section{padding:55px 20px}
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+background:linear-gradient(#0005,#0007),
+url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
+color:white
+}
+h1{font-size:48px;font-weight:normal;margin:20px}
+h2{color:#9a7653}
+p{line-height:1.8}
+button,.btn{
+border:0;
+background:#96734f;
+color:white;
+padding:13px 23px;
+border-radius:25px;
+text-decoration:none;
+display:inline-block;
+margin:8px;
+cursor:pointer
+}
+.card{
+background:white;
+padding:25px;
+margin:18px auto;
+max-width:520px;
+border-radius:18px;
+box-shadow:0 4px 20px #0001
+}
+footer{
+padding:30px;
+background:#80684e;
+color:white
+}
+input,textarea{
+padding:12px;
+width:90%;
+margin:8px;
+font-family:inherit
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero" id="cover">
+<p>UNDANGAN PERNIKAHAN</p>
+<h1>Ilman & Yani</h1>
+<p>Sabtu, 2 Januari 2027</p>
+<p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+<button onclick="buka()">BUKA UNDANGAN</button>
+</div>
+
+<div id="isi" style="display:none">
+
+<section>
+<p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<h2>Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+<p>Dengan permohonan rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu untuk menghadiri pernikahan kami.</p>
+<h1>Ilman<br>&<br>Yani</h1>
+</section>
+
+<section>
+<h2>Menuju Hari Bahagia</h2>
+<div class="card">
+<h2 id="countdown">Menghitung waktu...</h2>
+<p>2 Januari 2027</p>
+</div>
+</section>
+
+<section>
+<h2>Akad & Resepsi</h2>
+<div class="card">
+<h3>Akad Nikah</h3>
+<p>Waktu menyusul</p>
+<h3>Resepsi</h3>
+<p>Waktu menyusul</p>
+<p>Sabtu, 2 Januari 2027</p>
+</div>
+</section>
+
+<section>
+<h2>Lokasi Acara</h2>
+<div class="card">
+<p>Kp. Parung Dadap, RT/RW 002/001, Desa Hegarmanah, Kecamatan Babakancikao, Purwakarta.</p>
+<a class="btn" href="https://maps.app.goo.gl/tJy41MXY8TPwJQNp6" target="_blank">BUKA GOOGLE MAPS</a>
+</div>
+</section>
+
+<section>
+<h2>Amplop Digital</h2>
+<div class="card">
+<p>Bank BNI</p>
+<h2>2019743022</h2>
+<button onclick="salin()">SALIN NOMOR REKENING</button>
+<p id="pesan"></p>
+</div>
+</section>
+
+<section>
+<h2>Musik Undangan</h2>
+<p>Putar lagu pilihan kami</p>
+<iframe width="100%" height="200"
+src="https://www.youtube.com/embed/HARBZjMICAI"
+title="Musik undangan"
+frameborder="0"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+</section>
+
+<section>
+<h2>Ucapan & Doa</h2>
+<div class="card">
+<input id="nama" placeholder="Nama Anda">
+<textarea id="ucapan" placeholder="Tuliskan doa dan ucapan..." style="height:100px"></textarea>
+<button onclick="kirim()">KIRIM VIA WHATSAPP</button>
+</div>
+</section>
+
+<section>
+<h2>Terima Kasih</h2>
+<p>Merupakan kebahagiaan bagi kami jika Bapak/Ibu berkenan hadir.</p>
+<h1>Ilman & Yani</h1>
+</section>
+
+<footer>
+Undangan Pernikahan Ilman & Yani · 2027
+</footer>
+
+</div>
+
+<script>
+function buka(){
+document.getElementById('cover').style.display='none';
+document.getElementById('isi').style.display='block';
+window.scrollTo(0,0);
+}
+
+function salin(){
+navigator.clipboard.writeText('2019743022')
+.then(()=>{
+document.getElementById('pesan').innerText='Nomor rekening berhasil disalin';
+})
+.catch(()=>{
+document.getElementById('pesan').innerText='Silakan salin nomor rekening secara manual';
+});
+}
+
+function kirim(){
+let n=document.getElementById('nama').value;
+let u=document.getElementById('ucapan').value;
+
+if(!n||!u){
+alert('Isi nama dan ucapan terlebih dahulu');
+return;
+}
+
+window.open('https://wa.me/?text='+encodeURIComponent('Ucapan dari '+n+': '+u));
+}
+
+function hitung(){
+let tujuan=new Date('2027-01-02T08:00:00').getTime();
+let sisa=tujuan-Date.now();
+
+if(sisa<=0){
+document.getElementById('countdown').innerText='Hari bahagia telah tiba';
+return;
+}
+
+let hari=Math.floor(sisa/86400000);
+let jam=Math.floor((sisa%86400000)/3600000);
+let menit=Math.floor((sisa%3600000)/60000);
+
+document.getElementById('countdown').innerText=
+hari+' Hari '+jam+' Jam '+menit+' Menit';
+}
+
+hitung();
+setInterval(hitung,60000);
+</script>
+
+</body>
+</html>
