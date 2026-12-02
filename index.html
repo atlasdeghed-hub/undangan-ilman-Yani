@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,117 +7,141 @@
 <title>Ilman & Yani - Undangan Pernikahan</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Georgia,serif;
-background:#f8f1e8;
-color:#66513d;
-text-align:center;
-overflow:hidden;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #f8f1e8;
+  color: #66513d;
+  text-align: center;
+  overflow: hidden;
 }
-.slide{
-display:none;
-height:100vh;
-width:100%;
-padding:45px 22px 100px;
-overflow-y:auto;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-background:linear-gradient(135deg,#fffaf2,#f0e2d0);
-position:relative;
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 45px 22px 100px;
+  overflow-y: auto;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(135deg,#fffaf2,#f0e2d0);
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
 }
-.slide.active{
-display:flex;
-animation:masuk .9s ease both;
+
+.slide.active {
+  display: flex;
 }
-@keyframes masuk{
-0%{opacity:0;transform:translateX(45px) scale(.97)}
-100%{opacity:1;transform:translateX(0) scale(1)}
+
+.slide.animate {
+  animation: masuk .8s ease both;
 }
-h1{
-font-size:46px;
-font-weight:normal;
-color:#a17b4e;
+
+@keyframes masuk {
+  from { opacity: 0; transform: var(--arah); }
+  to { opacity: 1; transform: translate(0,0) scale(1) rotate(0); }
 }
-h2{color:#a17b4e}
-p{line-height:1.8}
-.hero{
-background:linear-gradient(#0006,#0008),
-url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
-color:white;
+
+h1 {
+  font-size: clamp(36px, 10vw, 55px);
+  font-weight: normal;
+  color: #a17b4e;
 }
-.hero h1{color:#fff;font-size:55px}
-.hero p{color:white}
-.card{
-background:#fff;
-padding:25px;
-width:100%;
-max-width:450px;
-border-radius:20px;
-box-shadow:0 5px 25px #80684e20;
-margin:15px auto;
+
+h2 { color: #a17b4e; }
+p { line-height: 1.8; }
+
+.hero {
+  background:
+    linear-gradient(#0006,#0008),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200')
+    center/cover;
+  color: white;
 }
-button,.btn{
-background:#98744e;
-color:white;
-border:0;
-padding:13px 22px;
-border-radius:30px;
-margin:8px;
-font-family:inherit;
-font-size:14px;
-cursor:pointer;
-text-decoration:none;
-display:inline-block;
+
+.hero h1 { color: white; }
+.hero p { color: white; }
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px #80684e20;
+  margin: 15px auto;
 }
-.nav{
-position:fixed;
-bottom:12px;
-left:0;
-width:100%;
-display:flex;
-justify-content:center;
-align-items:center;
-z-index:30;
-background:#f8f1e8dd;
-padding:5px;
+
+button, .btn {
+  background: #98744e;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 30px;
+  margin: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
-.nav button{margin:4px}
-#nomor{
-font-size:12px;
-color:#80684e;
+
+button:active { transform: scale(.96); }
+
+.nav {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+  background: #f8f1e8dd;
+  padding: 5px;
 }
-.flower{
-position:fixed;
-top:-30px;
-z-index:40;
-pointer-events:none;
-animation:jatuh linear infinite;
+
+.nav button { margin: 4px; }
+#nomor { font-size: 12px; color: #80684e; }
+
+.flower {
+  position: fixed;
+  top: -30px;
+  z-index: 40;
+  pointer-events: none;
+  animation: jatuh linear infinite;
 }
-@keyframes jatuh{
-0%{transform:translateY(-20px) rotate(0deg);opacity:0}
-15%{opacity:.8}
-100%{transform:translateY(110vh) rotate(500deg);opacity:0}
+
+@keyframes jatuh {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(110vh) rotate(500deg); opacity: 0; }
 }
-.gold{color:#a17b4e}
-input,textarea{
-width:95%;
-padding:13px;
-margin:8px;
-border:1px solid #ddcbb2;
-border-radius:8px;
-font-family:inherit;
+
+.gold { color: #a17b4e; }
+
+input, textarea {
+  width: 95%;
+  padding: 13px;
+  margin: 8px;
+  border: 1px solid #ddcbb2;
+  border-radius: 8px;
+  font-family: inherit;
 }
-#pemutar{
-position:fixed;
-width:1px;
-height:1px;
-overflow:hidden;
-opacity:0;
-pointer-events:none;
+
+#countdown {
+  font-size: clamp(23px, 6vw, 38px);
 }
+
+#status {
+  font-size: 13px;
+}
+
 </style>
 </head>
 
@@ -124,217 +149,290 @@ pointer-events:none;
 
 <!-- SLIDE 1 -->
 <div class="slide hero active">
-<p>✧ UNDANGAN PERNIKAHAN ✧</p>
-<h1>Ilman & Yani</h1>
-<p>Sabtu, 2 Januari 2027</p>
-<p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
-<button onclick="mulai()">♡ BUKA UNDANGAN ♡</button>
+  <p>✧ UNDANGAN PERNIKAHAN ✧</p>
+  <h1>Ilman & Yani</h1>
+  <p>Sabtu, 2 Januari 2027</p>
+  <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+  <button onclick="mulai()">♡ BUKA UNDANGAN ♡</button>
 </div>
 
 <!-- SLIDE 2 -->
 <div class="slide">
-<p class="gold">✧ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✧</p>
-<h2>Assalamu'alaikum</h2>
-<h2>Warahmatullahi Wabarakatuh</h2>
-<p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu untuk menghadiri pernikahan kami.</p>
-<h1>Ilman</h1>
-<h2>&</h2>
-<h1>Yani</h1>
-<p>Dengan penuh cinta menuju kehidupan baru.</p>
+  <p class="gold">✧ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✧</p>
+  <h2>Assalamu'alaikum</h2>
+  <h2>Warahmatullahi Wabarakatuh</h2>
+  <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu untuk menghadiri pernikahan kami.</p>
+  <h1>Ilman</h1>
+  <h2>&</h2>
+  <h1>Yani</h1>
+  <p>Dengan penuh cinta menuju kehidupan baru.</p>
 </div>
 
 <!-- SLIDE 3 -->
 <div class="slide">
-<p>✧ HARI BAHAGIA KAMI ✧</p>
-<h1>Wedding Day</h1>
-<div class="card">
-<h2>Menuju Hari Bahagia</h2>
-<h1 id="countdown">Menghitung...</h1>
-<p>Sabtu, 2 Januari 2027</p>
-</div>
+  <p>✧ HARI BAHAGIA KAMI ✧</p>
+  <h1>Wedding Day</h1>
+  <div class="card">
+    <h2>Menuju Hari Bahagia</h2>
+    <h1 id="countdown">Menghitung...</h1>
+    <p>Sabtu, 2 Januari 2027</p>
+  </div>
 </div>
 
 <!-- SLIDE 4 -->
 <div class="slide">
-<p>✧ ACARA PERNIKAHAN ✧</p>
-<h1>Akad & Resepsi</h1>
-<div class="card">
-<h2>Akad Nikah</h2>
-<p>Waktu menyusul</p>
-<hr>
-<h2>Resepsi</h2>
-<p>Waktu menyusul</p>
-<p>Sabtu, 2 Januari 2027</p>
-</div>
+  <p>✧ ACARA PERNIKAHAN ✧</p>
+  <h1>Akad & Resepsi</h1>
+  <div class="card">
+    <h2>Akad Nikah</h2>
+    <p>Waktu menyusul</p>
+    <hr>
+    <h2>Resepsi</h2>
+    <p>Waktu menyusul</p>
+    <p>Sabtu, 2 Januari 2027</p>
+  </div>
 </div>
 
 <!-- SLIDE 5 -->
 <div class="slide">
-<p>✧ TEMPAT ACARA ✧</p>
-<h1>Lokasi</h1>
-<div class="card">
-<p>Kp. Parung Dadap, RT/RW 002/001, Desa Hegarmanah, Kecamatan Babakancikao, Purwakarta.</p>
-<a class="btn" href="https://maps.app.goo.gl/tJy41MXY8TPwJQNp6" target="_blank">BUKA GOOGLE MAPS</a>
-</div>
+  <p>✧ TEMPAT ACARA ✧</p>
+  <h1>Lokasi</h1>
+  <div class="card">
+    <p>Kp. Parung Dadap, RT/RW 002/001, Desa Hegarmanah, Kecamatan Babakancikao, Purwakarta.</p>
+    <a class="btn" href="https://maps.app.goo.gl/tJy41MXY8TPwJQNp6" target="_blank" rel="noopener">BUKA GOOGLE MAPS</a>
+  </div>
 </div>
 
 <!-- SLIDE 6 -->
 <div class="slide">
-<p>✧ TANDA KASIH ✧</p>
-<h1>Amplop Digital</h1>
-<div class="card">
-<p>Bank BNI</p>
-<h2>2019743022</h2>
-<button onclick="salin()">SALIN NOMOR REKENING</button>
-<p id="pesan"></p>
-</div>
+  <p>✧ TANDA KASIH ✧</p>
+  <h1>Amplop Digital</h1>
+  <div class="card">
+    <p>Bank BNI</p>
+    <h2>2019743022</h2>
+    <button onclick="salin()">SALIN NOMOR REKENING</button>
+    <p id="pesan"></p>
+  </div>
 </div>
 
 <!-- SLIDE 7 -->
 <div class="slide">
-<p>✧ MUSIK PILIHAN KAMI ✧</p>
-<h1>Our Song</h1>
-<div class="card">
-<h2>Top Of The World</h2>
-<p>Lee Suhyun</p>
-<button onclick="musik()">♫ PUTAR / JEDA MUSIK</button>
-<p id="status">Musik siap diputar</p>
-</div>
+  <p>✧ MUSIK PILIHAN KAMI ✧</p>
+  <h1>Our Song</h1>
+  <div class="card">
+    <h2>Top Of The World</h2>
+    <p>Lee Suhyun</p>
+    <button onclick="musik()">♫ PUTAR / JEDA MUSIK</button>
+    <p id="status">Musik siap diputar</p>
+  </div>
 </div>
 
 <!-- SLIDE 8 -->
 <div class="slide">
-<p>✧ UCAPAN DAN DOA ✧</p>
-<h1>Best Wishes</h1>
-<div class="card">
-<input id="nama" placeholder="Nama Anda">
-<textarea id="ucapan" rows="4" placeholder="Tuliskan doa dan ucapan..."></textarea>
-<button onclick="kirim()">KIRIM VIA WHATSAPP</button>
-</div>
+  <p>✧ UCAPAN DAN DOA ✧</p>
+  <h1>Best Wishes</h1>
+  <div class="card">
+    <input id="nama" placeholder="Nama Anda">
+    <textarea id="ucapan" rows="4" placeholder="Tuliskan doa dan ucapan..."></textarea>
+    <button onclick="kirim()">KIRIM VIA WHATSAPP</button>
+  </div>
 </div>
 
 <!-- SLIDE 9 -->
 <div class="slide">
-<p>✧ TERIMA KASIH ✧</p>
-<h1>Ilman & Yani</h1>
-<p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu berkenan hadir dan memberikan doa restu.</p>
-<h2>2 Januari 2027</h2>
-<p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
-<h2 class="gold">♡</h2>
+  <p>✧ TERIMA KASIH ✧</p>
+  <h1>Ilman & Yani</h1>
+  <p>Merupakan kebahagiaan bagi kami apabila Bapak/Ibu berkenan hadir dan memberikan doa restu.</p>
+  <h2>2 Januari 2027</h2>
+  <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+  <h2 class="gold">♡</h2>
 </div>
 
-<div class="nav" id="navigasi" style="display:none">
-<button onclick="sebelumnya()">‹ KEMBALI</button>
-<span id="nomor">2 / 9</span>
-<button onclick="selanjutnya()">SELANJUTNYA ›</button>
+<!-- NAVIGASI -->
+<div class="nav" id="navigasi">
+  <button onclick="sebelumnya()">‹ KEMBALI</button>
+  <span id="nomor">2 / 9</span>
+  <button onclick="selanjutnya()">SELANJUTNYA ›</button>
 </div>
 
-<div id="pemutar"></div>
+<!-- MUSIK GOOGLE DRIVE -->
+<audio id="audio" loop preload="none">
+  <source src="https://drive.google.com/uc?export=download&id=1wpk8QAN79qq1xTd4CKi8IHtJawaIoj0a" type="audio/mpeg">
+</audio>
 
 <script>
-let halaman=0;
-let slides=document.querySelectorAll('.slide');
-let sedangPutar=false;
+let halaman = 0;
+const slides = document.querySelectorAll('.slide');
+const audio = document.getElementById('audio');
 
-function mulai(){
-halaman=1;
-tampil();
-bunga();
-musik();
+let sedangPutar = false;
+
+const arahAnimasi = [
+  'translateX(100vw)',
+  'translateX(-100vw)',
+  'translateY(100vh)',
+  'translateY(-100vh)',
+  'scale(.2)',
+  'scale(1.5)',
+  'translate(100vw,100vh)',
+  'translate(-100vw,-100vh)'
+];
+
+function mulai() {
+  halaman = 1;
+  tampil();
+  bunga();
+  musik();
 }
 
-function tampil(){
-slides.forEach((s,i)=>{
-s.classList.remove('active');
-if(i===halaman)s.classList.add('active');
+function tampil() {
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'animate');
+
+    if (i === halaman) {
+      s.style.setProperty(
+        '--arah',
+        arahAnimasi[Math.floor(Math.random() * arahAnimasi.length)]
+      );
+
+      s.classList.add('active', 'animate');
+      s.scrollTop = 0;
+    }
+  });
+
+  document.getElementById('navigasi').style.display =
+    halaman === 0 ? 'none' : 'flex';
+
+  document.getElementById('nomor').innerText =
+    (halaman + 1) + ' / ' + slides.length;
+}
+
+function selanjutnya() {
+  if (halaman < slides.length - 1) {
+    halaman++;
+    tampil();
+  }
+}
+
+function sebelumnya() {
+  if (halaman > 0) {
+    halaman--;
+    tampil();
+  }
+}
+
+/* KETUK AREA SLIDE UNTUK BERPINDAH */
+slides.forEach(slide => {
+  slide.addEventListener('click', function(e) {
+    if (
+      e.target.closest('button') ||
+      e.target.closest('a') ||
+      e.target.closest('input') ||
+      e.target.closest('textarea')
+    ) return;
+
+    if (halaman > 0) {
+      selanjutnya();
+    }
+  });
 });
 
-document.getElementById('navigasi').style.display=
-halaman===0?'none':'flex';
+/* MUSIK GOOGLE DRIVE */
+function musik() {
+  const status = document.getElementById('status');
 
-document.getElementById('nomor').innerText=
-(halaman+1)+' / '+slides.length;
-
+  if (!sedangPutar) {
+    audio.play().then(() => {
+      sedangPutar = true;
+      if (status) status.innerText = '♫ Musik sedang diputar';
+    }).catch(() => {
+      if (status) status.innerText =
+        'Musik gagal diputar. Periksa akses file Google Drive.';
+    });
+  } else {
+    audio.pause();
+    sedangPutar = false;
+    if (status) status.innerText = 'Musik dijeda';
+  }
 }
 
-function selanjutnya(){
-if(halaman<slides.length-1){
-halaman++;
-tampil();
-}
+audio.addEventListener('error', () => {
+  const status = document.getElementById('status');
+  if (status) status.innerText =
+    'File musik tidak dapat dimuat. Periksa izin Google Drive.';
+});
+
+/* BUNGA BERJATUHAN */
+function bunga() {
+  if (document.querySelector('.flower')) return;
+
+  for (let i = 0; i < 20; i++) {
+    const b = document.createElement('div');
+    b.className = 'flower';
+    b.innerHTML = ['✿','❀','✧','❋'][i % 4];
+    b.style.left = Math.random() * 100 + '%';
+    b.style.animationDuration = (5 + Math.random() * 8) + 's';
+    b.style.animationDelay = Math.random() * 5 + 's';
+    b.style.fontSize = (15 + Math.random() * 15) + 'px';
+    document.body.appendChild(b);
+  }
 }
 
-function sebelumnya(){
-if(halaman>0){
-halaman--;
-tampil();
-}
-}
-
-function musik(){
-let pemutar=document.getElementById('pemutar');
-let status=document.getElementById('status');
-
-if(!sedangPutar){
-pemutar.innerHTML=
-'<iframe width="1" height="1" src="https://www.youtube.com/embed/HARBZjMICAI?autoplay=1&loop=1&playlist=HARBZjMICAI" allow="autoplay; encrypted-media"></iframe>';
-sedangPutar=true;
-if(status)status.innerText='♫ Musik sedang diputar';
-}else{
-pemutar.innerHTML='';
-sedangPutar=false;
-if(status)status.innerText='Musik dijeda';
-}
+/* SALIN REKENING */
+function salin() {
+  navigator.clipboard.writeText('2019743022')
+    .then(() => {
+      document.getElementById('pesan').innerText =
+        'Nomor rekening berhasil disalin';
+    })
+    .catch(() => {
+      document.getElementById('pesan').innerText =
+        'Silakan salin secara manual: 2019743022';
+    });
 }
 
-function bunga(){
-for(let i=0;i<20;i++){
-let b=document.createElement('div');
-b.className='flower';
-b.innerHTML=['✿','❀','✧','❋'][i%4];
-b.style.left=Math.random()*100+'%';
-b.style.animationDuration=(5+Math.random()*8)+'s';
-b.style.animationDelay=Math.random()*5+'s';
-b.style.fontSize=(15+Math.random()*15)+'px';
-document.body.appendChild(b);
-}
-}
+/* UCAPAN WHATSAPP */
+function kirim() {
+  const n = document.getElementById('nama').value.trim();
+  const u = document.getElementById('ucapan').value.trim();
 
-function salin(){
-navigator.clipboard.writeText('2019743022')
-.then(()=>document.getElementById('pesan').innerText='Nomor rekening berhasil disalin')
-.catch(()=>document.getElementById('pesan').innerText='Silakan salin secara manual');
+  if (!n || !u) {
+    alert('Isi nama dan ucapan terlebih dahulu');
+    return;
+  }
+
+  window.open(
+    'https://wa.me/?text=' +
+    encodeURIComponent('Ucapan dari ' + n + ': ' + u),
+    '_blank'
+  );
 }
 
-function kirim(){
-let n=document.getElementById('nama').value.trim();
-let u=document.getElementById('ucapan').value.trim();
-if(!n||!u){
-alert('Isi nama dan ucapan terlebih dahulu');
-return;
-}
-window.open('https://wa.me/?text='+encodeURIComponent('Ucapan dari '+n+': '+u),'_blank');
-}
+/* COUNTDOWN SETIAP DETIK */
+function hitung() {
+  const tujuan = new Date('2027-01-02T08:00:00+07:00').getTime();
+  const sisa = tujuan - Date.now();
+  const el = document.getElementById('countdown');
 
-function hitung(){
-let tujuan=new Date('2027-01-02T08:00:00+07:00').getTime();
-let sisa=tujuan-Date.now();
+  if (sisa <= 0) {
+    el.innerText = 'Hari bahagia telah tiba ♡';
+    return;
+  }
 
-if(sisa<=0){
-document.getElementById('countdown').innerText='Hari bahagia telah tiba';
-return;
-}
+  const hari = Math.floor(sisa / 86400000);
+  const jam = Math.floor(sisa % 86400000 / 3600000);
+  const menit = Math.floor(sisa % 3600000 / 60000);
+  const detik = Math.floor(sisa % 60000 / 1000);
 
-let hari=Math.floor(sisa/86400000);
-let jam=Math.floor(sisa%86400000/3600000);
-let menit=Math.floor(sisa%3600000/60000);
-
-document.getElementById('countdown').innerText=
-hari+' Hari '+jam+' Jam '+menit+' Menit';
+  el.innerText =
+    hari + ' Hari ' +
+    jam + ' Jam ' +
+    menit + ' Menit ' +
+    detik + ' Detik';
 }
 
 hitung();
-setInterval(hitung,60000);
+setInterval(hitung, 1000);
 </script>
 
 </body>
