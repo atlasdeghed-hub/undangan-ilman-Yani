@@ -3,81 +3,124 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undangan Ilman & Yani</title>
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
 margin:0;
 font-family:Georgia,serif;
 background:#f8f3ed;
 color:#51483d;
-text-align:center
+text-align:center;
 }
-section{padding:55px 20px}
+section{padding:65px 20px}
+h1{font-size:43px;font-weight:normal}
+h2{color:#a17c50}
+p{line-height:1.8}
 .hero{
 min-height:100vh;
 display:flex;
 flex-direction:column;
 justify-content:center;
-background:linear-gradient(#0005,#0007),
+align-items:center;
+color:white;
+background:
+linear-gradient(#0005,#0008),
 url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
-color:white
 }
-h1{font-size:48px;font-weight:normal;margin:20px}
-h2{color:#9a7653}
-p{line-height:1.8}
+.hero h1{
+font-size:54px;
+animation muncul 2s ease;
+}
+.hero p{animation muncul 2.5s ease}
 button,.btn{
 border:0;
 background:#96734f;
 color:white;
-padding:13px 23px;
-border-radius:25px;
+padding:13px 24px;
+border-radius:30px;
 text-decoration:none;
 display:inline-block;
-margin:8px;
-cursor:pointer
+margin:10px;
+cursor:pointer;
+font-family:inherit;
 }
+button:hover,.btn:hover{background:#745536}
 .card{
 background:white;
-padding:25px;
-margin:18px auto;
+padding:28px;
+margin:20px auto;
 max-width:520px;
 border-radius:18px;
-box-shadow:0 4px 20px #0001
+box-shadow:0 5px 25px #0001;
+}
+.card,.ornamen{
+animation muncul 1.5s ease;
+}
+.gold{color:#a17c50}
+.flower{
+position:fixed;
+top:-30px;
+z-index:10;
+pointer-events:none;
+animation jatuh linear infinite;
+opacity:.65;
+}
+@keyframes muncul{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes jatuh{
+to{transform:translateY(110vh) rotate(360deg)}
 }
 footer{
-padding:30px;
 background:#80684e;
-color:white
+color:white;
+padding:30px;
 }
 input,textarea{
-padding:12px;
 width:90%;
+padding:13px;
 margin:8px;
-font-family:inherit
+border:1px solid #ddd;
+border-radius:8px;
+font-family:inherit;
 }
+#musicButton{
+position:fixed;
+bottom:20px;
+right:18px;
+z-index:20;
+border-radius:50px;
+background:#80684e;
+}
+#isi{display:none}
 </style>
 </head>
 
 <body>
 
 <div class="hero" id="cover">
-<p>UNDANGAN PERNIKAHAN</p>
+<p>✦ UNDANGAN PERNIKAHAN ✦</p>
 <h1>Ilman & Yani</h1>
 <p>Sabtu, 2 Januari 2027</p>
 <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
-<button onclick="buka()">BUKA UNDANGAN</button>
+<button onclick="buka()">♡ BUKA UNDANGAN ♡</button>
 </div>
 
-<div id="isi" style="display:none">
+<div id="isi">
 
 <section>
-<p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<p class="gold">✧ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✧</p>
 <h2>Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
-<p>Dengan permohonan rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu untuk menghadiri pernikahan kami.</p>
-<h1>Ilman<br>&<br>Yani</h1>
+<p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu untuk menghadiri pernikahan kami.</p>
+<h1 class="gold">Ilman</h1>
+<h2>&</h2>
+<h1 class="gold">Yani</h1>
+<p>Dua hati, satu tujuan, satu perjalanan.</p>
 </section>
 
 <section>
@@ -93,6 +136,7 @@ font-family:inherit
 <div class="card">
 <h3>Akad Nikah</h3>
 <p>Waktu menyusul</p>
+<hr>
 <h3>Resepsi</h3>
 <p>Waktu menyusul</p>
 <p>Sabtu, 2 Januari 2027</p>
@@ -103,7 +147,9 @@ font-family:inherit
 <h2>Lokasi Acara</h2>
 <div class="card">
 <p>Kp. Parung Dadap, RT/RW 002/001, Desa Hegarmanah, Kecamatan Babakancikao, Purwakarta.</p>
-<a class="btn" href="https://maps.app.goo.gl/tJy41MXY8TPwJQNp6" target="_blank">BUKA GOOGLE MAPS</a>
+<a class="btn"
+href="https://maps.app.goo.gl/tJy41MXY8TPwJQNp6"
+target="_blank">BUKA GOOGLE MAPS</a>
 </div>
 </section>
 
@@ -118,43 +164,69 @@ font-family:inherit
 </section>
 
 <section>
-<h2>Musik Undangan</h2>
-<p>Putar lagu pilihan kami</p>
-<iframe width="100%" height="200"
-src="https://www.youtube.com/embed/HARBZjMICAI"
-title="Musik undangan"
-frameborder="0"
-allow="autoplay; encrypted-media; picture-in-picture"
-allowfullscreen>
-</iframe>
+<h2>Musik Pernikahan</h2>
+<div class="card">
+<p>♫ Top Of The World</p>
+<p>Lee Suhyun</p>
+<button onclick="musik()">♫ PUTAR / JEDA MUSIK</button>
+<p id="statusMusik">Musik akan diputar setelah undangan dibuka.</p>
+</div>
 </section>
 
 <section>
 <h2>Ucapan & Doa</h2>
 <div class="card">
 <input id="nama" placeholder="Nama Anda">
-<textarea id="ucapan" placeholder="Tuliskan doa dan ucapan..." style="height:100px"></textarea>
+<textarea id="ucapan" placeholder="Tuliskan doa dan ucapan..." rows="4"></textarea>
 <button onclick="kirim()">KIRIM VIA WHATSAPP</button>
 </div>
 </section>
 
 <section>
 <h2>Terima Kasih</h2>
-<p>Merupakan kebahagiaan bagi kami jika Bapak/Ibu berkenan hadir.</p>
-<h1>Ilman & Yani</h1>
+<p>Merupakan kebahagiaan bagi kami jika Bapak/Ibu berkenan hadir dan memberikan doa restu.</p>
+<h1 class="gold">Ilman & Yani</h1>
+<p>2 Januari 2027</p>
 </section>
 
 <footer>
-Undangan Pernikahan Ilman & Yani · 2027
+✧ Undangan Pernikahan Ilman & Yani ✧
+<p>2027</p>
 </footer>
-
 </div>
 
+<div id="pemutar" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none"></div>
+
+<button id="musicButton" style="display:none" onclick="musik()">♫ Musik</button>
+
 <script>
+let sedangPutar=false;
+
 function buka(){
 document.getElementById('cover').style.display='none';
 document.getElementById('isi').style.display='block';
+document.getElementById('musicButton').style.display='block';
+
 window.scrollTo(0,0);
+musik();
+bunga();
+}
+
+function musik(){
+let pemutar=document.getElementById('pemutar');
+let status=document.getElementById('statusMusik');
+
+if(!sedangPutar){
+pemutar.innerHTML=
+'<iframe width="1" height="1" src="https://www.youtube.com/embed/HARBZjMICAI?autoplay=1&loop=1&playlist=HARBZjMICAI" allow="autoplay; encrypted-media" frameborder="0"></iframe>';
+
+sedangPutar=true;
+status.innerText='♫ Musik sedang diputar';
+}else{
+pemutar.innerHTML='';
+sedangPutar=false;
+status.innerText='Musik dijeda';
+}
 }
 
 function salin(){
@@ -168,19 +240,22 @@ document.getElementById('pesan').innerText='Silakan salin nomor rekening secara 
 }
 
 function kirim(){
-let n=document.getElementById('nama').value;
-let u=document.getElementById('ucapan').value;
+let n=document.getElementById('nama').value.trim();
+let u=document.getElementById('ucapan').value.trim();
 
 if(!n||!u){
 alert('Isi nama dan ucapan terlebih dahulu');
 return;
 }
 
-window.open('https://wa.me/?text='+encodeURIComponent('Ucapan dari '+n+': '+u));
+window.open(
+'https://wa.me/?text='+encodeURIComponent('Ucapan dari '+n+': '+u),
+'_blank'
+);
 }
 
 function hitung(){
-let tujuan=new Date('2027-01-02T08:00:00').getTime();
+let tujuan=new Date('2027-01-02T08:00:00+07:00').getTime();
 let sisa=tujuan-Date.now();
 
 if(sisa<=0){
@@ -189,11 +264,24 @@ return;
 }
 
 let hari=Math.floor(sisa/86400000);
-let jam=Math.floor((sisa%86400000)/3600000);
-let menit=Math.floor((sisa%3600000)/60000);
+let jam=Math.floor(sisa%86400000/3600000);
+let menit=Math.floor(sisa%3600000/60000);
 
 document.getElementById('countdown').innerText=
 hari+' Hari '+jam+' Jam '+menit+' Menit';
+}
+
+function bunga(){
+for(let i=0;i<12;i++){
+let b=document.createElement('div');
+b.className='flower';
+b.innerHTML=['✿','❀','✧','❋'][i%4];
+b.style.left=Math.random()*100+'%';
+b.style.animationDuration=(6+Math.random()*8)+'s';
+b.style.animationDelay=Math.random()*5+'s';
+b.style.fontSize=(14+Math.random()*15)+'px';
+document.body.appendChild(b);
+}
 }
 
 hitung();
@@ -202,3 +290,4 @@ setInterval(hitung,60000);
 
 </body>
 </html>
+
