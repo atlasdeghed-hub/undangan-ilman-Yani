@@ -548,3 +548,230 @@ setInterval(createFlower, 900);
 
 </body>
 </html>
+
+/* =================================
+   DESAIN ELEGAN SLIDE 4–8
+================================= */
+
+.slide .card {
+  max-width: 650px;
+  width: 100%;
+  padding: 28px 22px;
+  border: 1px solid #d7bd94;
+  border-radius: 20px;
+  background: rgba(255,250,241,.82);
+  box-shadow: 0 10px 30px #9d80501c;
+  position: relative;
+}
+
+.slide .line {
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #bd9b63, transparent);
+  margin: 18px auto;
+}
+
+.slide .account {
+  background: #fffaf1;
+  border: 1px solid #d7bd94;
+  border-radius: 16px;
+  padding: 18px 12px;
+  margin: 18px 0;
+  box-shadow: 0 5px 18px #a58b6620;
+}
+
+.slide .account-number {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #806039;
+  font-weight: bold;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.slide .countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.slide .countdown div {
+  min-width: 68px;
+  padding: 16px 12px;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(145deg, #c7a66e, #927044);
+  box-shadow: 0 6px 16px #92765030;
+}
+
+.slide .countdown strong {
+  display: block;
+  font-size: 27px;
+}
+
+.slide .countdown span {
+  font-size: 13px;
+}
+
+.slide .card h2 {
+  margin-bottom: 8px;
+}
+
+.slide.active .card {
+  animation: cardMasuk 1s ease both;
+}
+
+.slide.active .small {
+  animation: masukAtas .9s ease both;
+}
+
+.slide.active h1,
+.slide.active h2 {
+  animation: masukAtas 1s ease both;
+  animation-delay: .15s;
+}
+
+.slide.active p {
+  animation: masukBawah 1s ease both;
+  animation-delay: .25s;
+}
+
+.slide.active .line {
+  animation: garisMuncul 1.2s ease both;
+}
+
+.slide.active .countdown div {
+  animation: angkaMuncul .8s ease both;
+}
+
+.slide.active .countdown div:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.slide.active .countdown div:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.slide.active .countdown div:nth-child(4) {
+  animation-delay: .45s;
+}
+
+@keyframes masukAtas {
+  from {opacity:0; transform:translateY(-45px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+@keyframes masukBawah {
+  from {opacity:0; transform:translateY(45px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+@keyframes cardMasuk {
+  from {opacity:0; transform:translateY(55px) scale(.95)}
+  to {opacity:1; transform:translateY(0) scale(1)}
+}
+
+@keyframes garisMuncul {
+  from {opacity:0; transform:scaleX(0)}
+  to {opacity:1; transform:scaleX(1)}
+}
+
+@keyframes angkaMuncul {
+  from {opacity:0; transform:scale(.6)}
+  to {opacity:1; transform:scale(1)}
+}
+
+
+<!-- 9. UCAPAN & DOA -->
+<section class="slide">
+
+  <div class="small">KIRIM DOA & UCAPAN</div>
+
+  <div class="ornament">❦</div>
+
+  <h1>Ucapan untuk Mempelai</h1>
+
+  <div class="line"></div>
+
+  <div class="card">
+
+    <p>
+      Berikan doa dan ucapan terbaik untuk Ilman & Yani.
+    </p>
+
+    <input
+      id="namaTamu"
+      type="text"
+      placeholder="Nama Anda"
+    >
+
+    <textarea
+      id="pesanTamu"
+      rows="4"
+      placeholder="Tulis ucapan dan doa Anda..."
+    ></textarea>
+
+    <button onclick="kirimUcapan()">
+      KIRIM UCAPAN VIA WHATSAPP
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- 10. PENUTUP -->
+<section class="slide">
+
+  <div class="small">TERIMA KASIH</div>
+
+  <div class="ornament">❦</div>
+
+  <h1 class="names">Ilman & Yani</h1>
+
+  <div class="line"></div>
+
+  <p>
+    Merupakan suatu kehormatan dan kebahagiaan
+    bagi kami apabila Bapak/Ibu/Saudara/i
+    berkenan hadir.
+  </p>
+
+  <p>
+    Terima kasih atas doa dan restu
+    yang diberikan kepada kami.
+  </p>
+
+  <div class="ornament">✧</div>
+
+  <h2>Wassalamualaikum Warahmatullahi Wabarakatuh</h2>
+
+  <div class="line"></div>
+
+  <div class="small">2 JANUARI 2027</div>
+
+</section>
+
+
+function kirimUcapan() {
+  const nama = document.getElementById("namaTamu").value.trim();
+  const pesan = document.getElementById("pesanTamu").value.trim();
+
+  if (!nama || !pesan) {
+    alert("Mohon isi nama dan ucapan terlebih dahulu.");
+    return;
+  }
+
+  const teks =
+    "Assalamualaikum, saya " + nama +
+    ". Ucapan dan doa untuk Ilman & Yani: " + pesan;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(teks),
+    "_blank"
+  );
+}
+
+</section>
