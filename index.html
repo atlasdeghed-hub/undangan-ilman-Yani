@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,364 +9,422 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  font-family: 'Cormorant Garamond', serif;
-  background: #f8f1e8;
-  color: #655443;
-  overflow: hidden;
+body{
+  margin:0;
+  font-family:'Cormorant Garamond',serif;
+  background:#f8f1e8;
+  color:#655443;
+  overflow:hidden;
 }
 
-.slide {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  padding: 45px 25px 90px;
-  text-align: center;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
+.slide{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:45px 25px 100px;
+  text-align:center;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
   background:
-    radial-gradient(circle at top, #fffdf8, transparent 55%),
-    linear-gradient(145deg, #f8f1e8, #eee2d1);
+    radial-gradient(circle at top,#fffdf8,transparent 55%),
+    linear-gradient(145deg,#f8f1e8,#eee2d1);
 }
 
-.slide.active {
-  display: flex;
-  animation: slideReveal 1s ease both;
+.slide.active{
+  display:flex;
+  animation:slideReveal .85s ease both;
 }
 
-@keyframes slideReveal {
-  from { opacity: 0; transform: scale(.96); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes slideReveal{
+  from{opacity:0;transform:translateX(35px) scale(.98)}
+  to{opacity:1;transform:translateX(0) scale(1)}
 }
 
-.slide .small {
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: #a58b66;
-  animation: fromTop 1s ease both;
+.small{
+  font-size:12px;
+  letter-spacing:3px;
+  color:#a58b66;
+  animation:fromTop 1s ease both;
 }
 
-.slide h2 {
-  color: #927650;
-  font-size: 27px;
-  animation: fromLeft 1.1s ease both;
+h1{
+  color:#a47d45;
+  font-size:32px;
 }
 
-.slide p {
-  max-width: 520px;
-  font-size: 19px;
-  line-height: 1.7;
-  animation: fromBottom 1.2s ease both;
+h2{
+  color:#927650;
+  font-size:27px;
 }
 
-.slide .names {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(55px, 12vw, 85px);
-  font-weight: normal;
-  color: #a98758;
-  margin: 20px 0;
-  animation: zoomName 1.4s ease both;
+h3{color:#a47b45}
+
+p{
+  max-width:520px;
+  font-size:19px;
+  line-height:1.7;
+  animation:fromBottom 1s ease both;
 }
 
-.names span { color: #c4a77c; }
-
-.ornament {
-  font-size: 42px;
-  color: #b99a6c;
-  margin: 18px 0;
-  animation: rotateIn 1.5s ease both;
+.names{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(55px,12vw,85px);
+  font-weight:normal;
+  color:#a98758;
+  margin:20px 0;
+  line-height:1.2;
 }
 
-.slide button {
-  border: 1px solid #b99a6c;
-  background: linear-gradient(135deg, #b99a6c, #927650);
-  color: white;
-  padding: 13px 28px;
-  border-radius: 30px;
-  font-family: inherit;
-  font-size: 15px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  margin-top: 20px;
-  box-shadow: 0 5px 18px #a58b6633;
-  animation: fromBottom 1.5s ease both;
+.names span{color:#c4a77c}
+
+.ornament{
+  font-size:42px;
+  color:#b99a6c;
+  margin:15px 0;
+  animation:rotateIn 1.3s ease both;
 }
 
-.tap-hint {
-  margin-top: 20px;
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #9b876c;
-  animation: softBlink 2s infinite;
+.line{
+  width:100px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#bd9b63,transparent);
+  margin:18px auto;
 }
 
-/* NAMA TAMU */
-.guest {
-  margin: 12px 0;
-  padding: 12px 25px;
-  border-top: 1px solid #cbb58f;
-  border-bottom: 1px solid #cbb58f;
-  animation: fromBottom 1.5s ease both;
-  width: min(100%, 340px);
+button,.btn{
+  border:1px solid #b99a6c;
+  background:linear-gradient(135deg,#b99a6c,#927650);
+  color:white;
+  padding:13px 24px;
+  border-radius:30px;
+  font-family:inherit;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
+  margin:8px;
+  text-decoration:none;
+  display:inline-block;
+  box-shadow:0 5px 18px #a58b6633;
+  transition:transform .3s ease,background .3s ease;
 }
 
-.guest-label,
-.guest-place {
-  font-size: 13px;
-  color: #927650;
+button:active,.btn:active{transform:scale(.96)}
+
+.card{
+  max-width:650px;
+  width:100%;
+  padding:25px 20px;
+  border:1px solid #d7bd94;
+  border-radius:20px;
+  background:rgba(255,250,241,.82);
+  box-shadow:0 10px 30px #9d80501c;
+  position:relative;
+  animation:cardMasuk 1s ease both;
 }
 
-.guest-title {
-  font-size: 16px;
-  margin-top: 5px;
+.guest{
+  margin:12px 0;
+  padding:12px 25px;
+  border-top:1px solid #cbb58f;
+  border-bottom:1px solid #cbb58f;
+  width:min(100%,340px);
 }
 
-.guest-name {
-  font-family: 'Great Vibes', cursive;
-  font-size: 32px;
-  color: #a98758;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
+.guest-label,.guest-place{
+  font-size:13px;
+  color:#927650;
 }
 
-/* ANIMASI */
-@keyframes fromTop {
-  from { opacity: 0; transform: translateY(-45px); }
-  to { opacity: 1; transform: translateY(0); }
+.guest-title{font-size:16px;margin-top:5px}
+
+.guest-name{
+  font-family:'Great Vibes',cursive;
+  font-size:32px;
+  color:#a98758;
+  margin:8px 0;
+  overflow-wrap:anywhere;
 }
 
-@keyframes fromBottom {
-  from { opacity: 0; transform: translateY(45px); }
-  to { opacity: 1; transform: translateY(0); }
+/* SAMPUL */
+.cover{
+  background:radial-gradient(ellipse at center,#fffefa 0%,#f8efdf 55%,#e9d8bd 100%);
+  padding:35px 22px 100px;
+  isolation:isolate;
 }
 
-@keyframes fromLeft {
-  from { opacity: 0; transform: translateX(-45px); }
-  to { opacity: 1; transform: translateX(0); }
+.cover::before{
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid #c5a36d;
+  outline:1px solid #c5a36d;
+  outline-offset:5px;
+  border-radius:180px 180px 18px 18px;
+  pointer-events:none;
+  z-index:-1;
 }
 
-@keyframes zoomName {
-  from { opacity: 0; transform: scale(.65); }
-  to { opacity: 1; transform: scale(1); }
+.cover::after{
+  content:"✦  ❦  ✦";
+  position:absolute;
+  top:35px;
+  left:0;
+  right:0;
+  color:#bd9b63;
+  font-size:22px;
+  letter-spacing:12px;
+  pointer-events:none;
 }
 
-@keyframes rotateIn {
-  from { opacity: 0; transform: rotate(-35deg) scale(.5); }
-  to { opacity: 1; transform: rotate(0) scale(1); }
+.cover .small{
+  letter-spacing:5px;
+  font-size:13px;
+  margin-top:35px;
+  color:#a38454;
 }
 
-@keyframes softBlink {
-  0%, 100% { opacity: .45; }
-  50% { opacity: 1; }
+.cover .names{
+  font-size:clamp(65px,15vw,105px);
+  line-height:1.1;
+  margin:28px 0 12px;
+  color:#a47d45;
+  text-shadow:0 3px 12px #b99a6c44;
 }
 
-/* SAMPUL MEWAH */
-.cover {
-  background:
-    radial-gradient(ellipse at center, #fffefa 0%, #f8efdf 55%, #e9d8bd 100%);
-  padding: 35px 22px 100px;
-  isolation: isolate;
+.cover .names span{
+  color:#c7a66e;
+  font-size:.8em;
 }
 
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: 13px;
-  border: 1px solid #c5a36d;
-  outline: 1px solid #c5a36d;
-  outline-offset: 5px;
-  border-radius: 180px 180px 18px 18px;
-  pointer-events: none;
-  z-index: -1;
+.cover p{
+  font-size:20px;
+  letter-spacing:2px;
+  color:#887354;
 }
 
-.cover::after {
-  content: "✦  ❦  ✦";
-  position: absolute;
-  top: 45px;
-  left: 0;
-  right: 0;
-  color: #bd9b63;
-  font-size: 22px;
-  letter-spacing: 12px;
-  pointer-events: none;
+.cover .ornament{
+  font-size:52px;
+  margin:5px 0 12px;
+  color:#bd9b63;
 }
 
-.cover .small {
-  letter-spacing: 5px;
-  font-size: 13px;
-  margin-top: 35px;
-  color: #a38454;
+.cover .guest{
+  width:min(100%,320px);
+  padding:16px 20px;
+  margin:10px 0 12px;
+  border-top:1px solid #c5a36d;
+  border-bottom:1px solid #c5a36d;
+  background:#fffaf1a6;
+  box-shadow:0 8px 25px #9d80501a;
 }
 
-.cover .names {
-  font-size: clamp(65px, 15vw, 105px);
-  line-height: 1.1;
-  margin: 28px 0 12px;
-  color: #a47d45;
-  text-shadow: 0 3px 12px #b99a6c44;
+.cover .guest-name{
+  font-size:37px;
+  color:#a47d45;
 }
 
-.cover .names span {
-  color: #c7a66e;
-  font-size: .8em;
+.cover button{
+  padding:15px 34px;
+  border:1px solid #d9c092;
+  background:linear-gradient(135deg,#c7a66e,#967044,#c7a66e);
+  letter-spacing:3px;
 }
 
-.cover p {
-  font-size: 20px;
-  letter-spacing: 2px;
-  color: #887354;
+.tap-hint{
+  margin-top:20px;
+  font-size:12px;
+  letter-spacing:2px;
+  color:#9b805b;
+  animation:softBlink 2s infinite;
 }
 
-.cover .ornament {
-  font-size: 52px;
-  margin: 5px 0 12px;
-  color: #bd9b63;
+/* HITUNG MUNDUR */
+.countdown{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0;
 }
 
-.cover .guest {
-  width: min(100%, 320px);
-  padding: 16px 20px;
-  margin: 10px 0 12px;
-  border-top: 1px solid #c5a36d;
-  border-bottom: 1px solid #c5a36d;
-  background: #fffaf1a6;
-  box-shadow: 0 8px 25px #9d80501a;
+.countdown div{
+  min-width:68px;
+  padding:16px 12px;
+  border-radius:14px;
+  color:white;
+  background:linear-gradient(145deg,#c7a66e,#927044);
+  box-shadow:0 6px 16px #92765030;
 }
 
-.cover .guest-label {
-  letter-spacing: 2px;
-  font-size: 13px;
+.countdown strong{
+  display:block;
+  font-size:27px;
 }
 
-.cover .guest-title {
-  font-size: 17px;
-  color: #806a4e;
+.countdown span{font-size:13px}
+
+/* REKENING */
+.account{
+  background:#fffaf1;
+  border:1px solid #d7bd94;
+  border-radius:16px;
+  padding:18px 12px;
+  margin:18px 0;
+  box-shadow:0 5px 18px #a58b6620;
 }
 
-.cover .guest-name {
-  font-size: 37px;
-  color: #a47d45;
+.account-number{
+  font-family:Georgia,serif;
+  font-size:23px;
+  color:#806039;
+  font-weight:bold;
+  letter-spacing:2px;
+  overflow-wrap:anywhere;
 }
 
-.cover button {
-  padding: 15px 34px;
-  border: 1px solid #d9c092;
-  background: linear-gradient(135deg, #c7a66e, #967044, #c7a66e);
-  box-shadow: 0 7px 22px #92765055;
-  letter-spacing: 3px;
-  transition: transform .3s ease, box-shadow .3s ease;
+/* FORM UCAPAN */
+input,textarea{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #d7bd94;
+  border-radius:9px;
+  font-family:Georgia,serif;
+  font-size:15px;
+  background:#fffdf8;
+  color:#655443;
 }
 
-.cover button:active {
-  transform: scale(.95);
-}
-
-.cover .tap-hint {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #9b805b;
-  margin-bottom: 12px;
-}
-
-@media (max-height: 700px) {
-  .cover {
-    padding-top: 25px;
-    padding-bottom: 85px;
-  }
-
-  .cover .names {
-    margin: 12px 0;
-  }
-
-  .cover .ornament {
-    margin: 0;
-  }
-
-  .cover .guest {
-    padding: 9px 15px;
-    margin: 5px 0;
-  }
-}
-
-/* BINTANG JATUH */
-.star {
-  position: fixed;
-  top: -15px;
-  color: #d5b77d;
-  font-size: 12px;
-  pointer-events: none;
-  z-index: 5;
-  animation: starFall linear forwards;
-  text-shadow: 0 0 8px #d8bd86;
-}
-
-@keyframes starFall {
-  0% {
-    transform: translateY(-10px) translateX(0) rotate(0);
-    opacity: 0;
-  }
-  15% { opacity: 1; }
-  100% {
-    transform: translateY(110vh) translateX(45px) rotate(220deg);
-    opacity: 0;
-  }
-}
-
-/* BUNGA BERGUGURAN */
-.flower {
-  position: fixed;
-  top: -35px;
-  pointer-events: none;
-  z-index: 4;
-  animation: flowerFall linear forwards;
-}
-
-@keyframes flowerFall {
-  0% {
-    transform: translateY(-30px) rotate(0deg);
-    opacity: 0;
-  }
-  15% { opacity: .9; }
-  100% {
-    transform: translateY(110vh) translateX(70px) rotate(360deg);
-    opacity: 0;
-  }
+textarea{
+  resize:vertical;
+  min-height:100px;
 }
 
 /* NAVIGASI */
-.navigation {
-  position: fixed;
-  bottom: 18px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  z-index: 99;
+.navigation{
+  position:fixed;
+  bottom:12px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  z-index:99;
+  padding:5px;
+  pointer-events:none;
 }
 
-.navigation button {
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 25px;
-  background: #a98b61;
-  color: white;
-  font-family: inherit;
-  cursor: pointer;
+.navigation button,.navigation span{pointer-events:auto}
+
+.navigation button{
+  padding:10px 19px;
+  margin:0;
+  border:0;
+  background:#a98b61;
 }
 
-.page-number {
-  color: #927650;
-  font-size: 14px;
+.page-number{
+  color:#927650;
+  font-size:14px;
+  background:#fffaf1dd;
+  padding:7px 12px;
+  border-radius:20px;
+}
+
+/* BINTANG JATUH */
+.star{
+  position:fixed;
+  top:-15px;
+  color:#d5b77d;
+  font-size:12px;
+  pointer-events:none;
+  z-index:5;
+  animation:starFall linear forwards;
+  text-shadow:0 0 8px #d8bd86;
+}
+
+@keyframes starFall{
+  0%{transform:translateY(-10px) translateX(0) rotate(0);opacity:0}
+  15%{opacity:1}
+  100%{transform:translateY(110vh) translateX(45px) rotate(220deg);opacity:0}
+}
+
+/* BUNGA BERGUGURAN */
+.flower{
+  position:fixed;
+  top:-35px;
+  pointer-events:none;
+  z-index:4;
+  animation:flowerFall linear forwards;
+}
+
+@keyframes flowerFall{
+  0%{transform:translateY(-30px) rotate(0);opacity:0}
+  15%{opacity:.9}
+  100%{transform:translateY(110vh) translateX(70px) rotate(360deg);opacity:0}
+}
+
+/* ANIMASI */
+@keyframes fromTop{
+  from{opacity:0;transform:translateY(-45px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fromBottom{
+  from{opacity:0;transform:translateY(45px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes rotateIn{
+  from{opacity:0;transform:rotate(-35deg) scale(.5)}
+  to{opacity:1;transform:rotate(0) scale(1)}
+}
+
+@keyframes cardMasuk{
+  from{opacity:0;transform:translateY(45px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes softBlink{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
+
+@keyframes angkaMuncul{
+  from{opacity:0;transform:scale(.6)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.slide.active .countdown div{animation:angkaMuncul .8s ease both}
+.slide.active .countdown div:nth-child(2){animation-delay:.15s}
+.slide.active .countdown div:nth-child(3){animation-delay:.3s}
+.slide.active .countdown div:nth-child(4){animation-delay:.45s}
+
+@media(max-height:700px){
+  .cover{padding-top:25px;padding-bottom:85px}
+  .cover .names{margin:12px 0}
+  .cover .ornament{margin:0}
+  .cover .guest{padding:9px 15px;margin:5px 0}
+}
+
+@media(max-width:480px){
+  .slide{padding-left:18px;padding-right:18px}
+  p{font-size:17px}
+  h1{font-size:29px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .slide.active,.slide.active *{
+    animation-duration:.01ms!important;
+    animation-delay:0ms!important;
+  }
 }
 </style>
 </head>
@@ -376,12 +435,9 @@ body {
 <section class="slide cover active">
 
   <div class="small">THE WEDDING CELEBRATION</div>
-
   <div class="ornament">❦</div>
 
-  <h1 class="names">
-    Ilman <span>&</span> Yani
-  </h1>
+  <h1 class="names">Ilman <span>&</span> Yani</h1>
 
   <p>Sabtu, 2 Januari 2027</p>
 
@@ -390,19 +446,13 @@ body {
   <div class="guest">
     <div class="guest-label">DENGAN HORMAT</div>
     <div class="guest-title">Kepada Yth.</div>
-    <div class="guest-name" id="namaTamu">
-      Nama Tamu Undangan
-    </div>
+    <div class="guest-name" id="namaTamu">Nama Tamu Undangan</div>
     <div class="guest-place">Di Tempat</div>
   </div>
 
-  <button onclick="bukaUndangan()">
-    ✧ BUKA UNDANGAN ✧
-  </button>
+  <button onclick="bukaUndangan()">✧ BUKA UNDANGAN ✧</button>
 
-  <div class="tap-hint">
-    MOHON DOA RESTU & KEHADIRANNYA
-  </div>
+  <div class="tap-hint">MOHON DOA RESTU & KEHADIRANNYA</div>
 
 </section>
 
@@ -410,7 +460,6 @@ body {
 <section class="slide">
 
   <div class="small">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</div>
-
   <div class="ornament">❦</div>
 
   <h2>Dengan Memohon Rahmat dan Ridho Allah SWT</h2>
@@ -434,7 +483,6 @@ body {
 <section class="slide">
 
   <div class="small">AYAT SUCI AL-QURAN</div>
-
   <div class="ornament">❦</div>
 
   <h2>QS. Ar-Rum: 21</h2>
@@ -450,249 +498,170 @@ body {
 
 </section>
 
-<!-- NAVIGASI -->
-<div class="navigation">
-  <button onclick="prevSlide()">KEMBALI</button>
-  <span class="page-number" id="pageNumber">1 / 3</span>
-  <button onclick="nextSlide()">LANJUT</button>
-</div>
+<!-- 4. DOA PERNIKAHAN -->
+<section class="slide">
 
-<script>
-let currentSlide = 0;
-const slides = document.querySelectorAll(".slide");
+  <div class="small">DOA UNTUK KEDUA MEMPELAI</div>
+  <div class="ornament">❦</div>
 
-/* NAVIGASI SLIDE */
-function showSlide(n) {
-  slides[currentSlide].classList.remove("active");
+  <h1>Doa Pernikahan</h1>
+  <div class="line"></div>
 
-  currentSlide = Math.max(0, Math.min(n, slides.length - 1));
+  <div class="card">
 
-  void slides[currentSlide].offsetWidth;
-  slides[currentSlide].classList.add("active");
+    <p>
+      Ya Allah, limpahkanlah keberkahan kepada pernikahan
+      Ilman dan Yani.
+    </p>
 
-  document.getElementById("pageNumber").innerText =
-    (currentSlide + 1) + " / " + slides.length;
-}
+    <p>
+      Jadikanlah rumah tangga mereka keluarga yang sakinah,
+      mawaddah, dan rahmah. Satukanlah hati mereka dalam
+      cinta dan ketaatan kepada-Mu.
+    </p>
 
-function nextSlide() {
-  if (currentSlide < slides.length - 1) {
-    showSlide(currentSlide + 1);
-  }
-}
+    <p>
+      Berikan kesabaran dalam menghadapi ujian,
+      kelapangan rezeki, kesehatan, serta keturunan
+      yang saleh dan salehah.
+    </p>
 
-function prevSlide() {
-  if (currentSlide > 0) {
-    showSlide(currentSlide - 1);
-  }
-}
+    <h3>Aamiin Ya Rabbal 'Alamin.</h3>
 
-function bukaUndangan() {
-  showSlide(1);
-}
+  </div>
 
-/* KETUK AREA KOSONG UNTUK LANJUT */
-document.addEventListener("click", function(e) {
-  if (
-    e.target.closest("button") ||
-    e.target.closest("a") ||
-    e.target.closest("input") ||
-    e.target.closest("textarea")
-  ) {
-    return;
-  }
+</section>
 
-  nextSlide();
-});
+<!-- 5. HITUNG MUNDUR -->
+<section class="slide">
 
-/* NAMA TAMU OTOMATIS DARI LINK */
-const parameterNama = new URLSearchParams(window.location.search);
-const namaPenerima = parameterNama.get("to");
+  <div class="small">SAVE THE DATE</div>
+  <div class="ornament">❦</div>
 
-if (namaPenerima && namaPenerima.trim() !== "") {
-  document.getElementById("namaTamu").textContent =
-    namaPenerima.trim();
-}
+  <h1>Menuju Hari Bahagia</h1>
+  <div class="line"></div>
 
-/* BINTANG JATUH */
-function createStar() {
-  const star = document.createElement("div");
-  star.className = "star";
-  star.textContent = "✦";
-  star.style.left = Math.random() * 100 + "vw";
-  star.style.animationDuration = (4 + Math.random() * 5) + "s";
-  document.body.appendChild(star);
+  <h2>Sabtu, 2 Januari 2027</h2>
 
-  setTimeout(() => star.remove(), 9000);
-}
+  <div class="countdown">
+    <div><strong id="days">0</strong><span>Hari</span></div>
+    <div><strong id="hours">0</strong><span>Jam</span></div>
+    <div><strong id="minutes">0</strong><span>Menit</span></div>
+    <div><strong id="seconds">0</strong><span>Detik</span></div>
+  </div>
 
-/* BUNGA BERGUGURAN */
-function createFlower() {
-  const flower = document.createElement("div");
-  flower.className = "flower";
+  <p>
+    Dengan memohon ridha Allah SWT,
+    semoga acara kami berjalan dengan lancar.
+  </p>
 
-  flower.textContent = ["🌸", "🌺", "🌼", "🌷"][
-    Math.floor(Math.random() * 4)
-  ];
+</section>
 
-  flower.style.left = Math.random() * 100 + "vw";
-  flower.style.fontSize = (14 + Math.random() * 14) + "px";
-  flower.style.animationDuration = (6 + Math.random() * 5) + "s";
+<!-- 6. ACARA -->
+<section class="slide">
 
-  document.body.appendChild(flower);
-  setTimeout(() => flower.remove(), 11000);
-}
+  <div class="small">RANGKAIAN ACARA</div>
+  <div class="ornament">❦</div>
 
-setInterval(createStar, 450);
-setInterval(createFlower, 900);
-</script>
+  <h1>Waktu & Acara</h1>
+  <div class="line"></div>
 
-</body>
-</html>
+  <div class="card">
 
-/* =================================
-   DESAIN ELEGAN SLIDE 4–8
-================================= */
+    <h2>Akad Nikah</h2>
+    <p>Sabtu, 2 Januari 2027</p>
+    <p>Pukul: Waktu menyusul</p>
 
-.slide .card {
-  max-width: 650px;
-  width: 100%;
-  padding: 28px 22px;
-  border: 1px solid #d7bd94;
-  border-radius: 20px;
-  background: rgba(255,250,241,.82);
-  box-shadow: 0 10px 30px #9d80501c;
-  position: relative;
-}
+    <div class="line"></div>
 
-.slide .line {
-  width: 100px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #bd9b63, transparent);
-  margin: 18px auto;
-}
+    <h2>Resepsi</h2>
+    <p>Sabtu, 2 Januari 2027</p>
+    <p>Pukul: Waktu menyusul</p>
 
-.slide .account {
-  background: #fffaf1;
-  border: 1px solid #d7bd94;
-  border-radius: 16px;
-  padding: 18px 12px;
-  margin: 18px 0;
-  box-shadow: 0 5px 18px #a58b6620;
-}
+  </div>
 
-.slide .account-number {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  color: #806039;
-  font-weight: bold;
-  letter-spacing: 2px;
-  overflow-wrap: anywhere;
-}
+</section>
 
-.slide .countdown {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 25px 0;
-}
+<!-- 7. LOKASI -->
+<section class="slide">
 
-.slide .countdown div {
-  min-width: 68px;
-  padding: 16px 12px;
-  border-radius: 14px;
-  color: white;
-  background: linear-gradient(145deg, #c7a66e, #927044);
-  box-shadow: 0 6px 16px #92765030;
-}
+  <div class="small">LOKASI ACARA</div>
+  <div class="ornament">❦</div>
 
-.slide .countdown strong {
-  display: block;
-  font-size: 27px;
-}
+  <h1>Tempat Pernikahan</h1>
+  <div class="line"></div>
 
-.slide .countdown span {
-  font-size: 13px;
-}
+  <div class="card">
 
-.slide .card h2 {
-  margin-bottom: 8px;
-}
+    <h2>Alamat</h2>
 
-.slide.active .card {
-  animation: cardMasuk 1s ease both;
-}
+    <p>
+      Kp. Parung Dadap, RT/RW 002/001,
+      Desa Hegarmanah, Kecamatan Babakancikao,
+      Purwakarta.
+    </p>
 
-.slide.active .small {
-  animation: masukAtas .9s ease both;
-}
+    <a class="btn"
+       href="https://maps.app.goo.gl/tJy41MXY8TPwJQNp6"
+       target="_blank"
+       rel="noopener">
+      BUKA GOOGLE MAPS
+    </a>
 
-.slide.active h1,
-.slide.active h2 {
-  animation: masukAtas 1s ease both;
-  animation-delay: .15s;
-}
+  </div>
 
-.slide.active p {
-  animation: masukBawah 1s ease both;
-  animation-delay: .25s;
-}
+</section>
 
-.slide.active .line {
-  animation: garisMuncul 1.2s ease both;
-}
+<!-- 8. HADIAH PERNIKAHAN -->
+<section class="slide">
 
-.slide.active .countdown div {
-  animation: angkaMuncul .8s ease both;
-}
+  <div class="small">TANDA KASIH</div>
+  <div class="ornament">❦</div>
 
-.slide.active .countdown div:nth-child(2) {
-  animation-delay: .15s;
-}
+  <h1>Hadiah Pernikahan</h1>
+  <div class="line"></div>
 
-.slide.active .countdown div:nth-child(3) {
-  animation-delay: .3s;
-}
+  <div class="card">
 
-.slide.active .countdown div:nth-child(4) {
-  animation-delay: .45s;
-}
+    <p>
+      Bagi yang ingin memberikan tanda kasih,
+      dapat mengirimkan melalui fitur di bawah ini:
+    </p>
 
-@keyframes masukAtas {
-  from {opacity:0; transform:translateY(-45px)}
-  to {opacity:1; transform:translateY(0)}
-}
+    <div class="account">
+      <h2>BNI</h2>
+      <p class="account-number">2019743022</p>
+      <p>a.n. Ilman</p>
+      <button onclick="salinNomor('2019743022')">
+        SALIN NOMOR REKENING
+      </button>
+    </div>
 
-@keyframes masukBawah {
-  from {opacity:0; transform:translateY(45px)}
-  to {opacity:1; transform:translateY(0)}
-}
+    <div class="account">
+      <h2>BNI</h2>
+      <p class="account-number">2031144250</p>
+      <p>a.n. Sahal</p>
+      <button onclick="salinNomor('2031144250')">
+        SALIN NOMOR REKENING
+      </button>
+    </div>
 
-@keyframes cardMasuk {
-  from {opacity:0; transform:translateY(55px) scale(.95)}
-  to {opacity:1; transform:translateY(0) scale(1)}
-}
+    <p>
+      Terima kasih atas perhatian, doa,
+      dan tanda kasih yang diberikan.
+    </p>
 
-@keyframes garisMuncul {
-  from {opacity:0; transform:scaleX(0)}
-  to {opacity:1; transform:scaleX(1)}
-}
+  </div>
 
-@keyframes angkaMuncul {
-  from {opacity:0; transform:scale(.6)}
-  to {opacity:1; transform:scale(1)}
-}
+</section>
 
-
-<!-- 9. UCAPAN & DOA -->
+<!-- 9. UCAPAN -->
 <section class="slide">
 
   <div class="small">KIRIM DOA & UCAPAN</div>
-
   <div class="ornament">❦</div>
 
   <h1>Ucapan untuk Mempelai</h1>
-
   <div class="line"></div>
 
   <div class="card">
@@ -702,7 +671,7 @@ setInterval(createFlower, 900);
     </p>
 
     <input
-      id="namaTamu"
+      id="namaPengirim"
       type="text"
       placeholder="Nama Anda"
     >
@@ -721,12 +690,10 @@ setInterval(createFlower, 900);
 
 </section>
 
-
 <!-- 10. PENUTUP -->
 <section class="slide">
 
   <div class="small">TERIMA KASIH</div>
-
   <div class="ornament">❦</div>
 
   <h1 class="names">Ilman & Yani</h1>
@@ -754,9 +721,110 @@ setInterval(createFlower, 900);
 
 </section>
 
+<!-- NAVIGASI -->
+<div class="navigation">
+  <button onclick="prevSlide()">KEMBALI</button>
+  <span class="page-number" id="pageNumber">1 / 10</span>
+  <button onclick="nextSlide()">LANJUT</button>
+</div>
 
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+/* NAVIGASI SLIDE: SLIDE 10 KEMBALI KE SLIDE 1 */
+function showSlide(n) {
+
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide = (n + slides.length) % slides.length;
+
+  void slides[currentSlide].offsetWidth;
+  slides[currentSlide].classList.add("active");
+
+  document.getElementById("pageNumber").textContent =
+    (currentSlide + 1) + " / " + slides.length;
+
+}
+
+function nextSlide() {
+  showSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+  showSlide(currentSlide - 1);
+}
+
+function bukaUndangan() {
+  showSlide(1);
+}
+
+/* KETUK AREA SLIDE UNTUK LANJUT */
+slides.forEach(function(slide) {
+
+  slide.addEventListener("click", function(event) {
+
+    if (event.target.closest("button,a,input,textarea")) {
+      return;
+    }
+
+    nextSlide();
+
+  });
+
+});
+
+/* NAMA TAMU OTOMATIS DARI LINK */
+const parameterNama = new URLSearchParams(window.location.search);
+const namaPenerima = parameterNama.get("to");
+
+if (namaPenerima && namaPenerima.trim() !== "") {
+  document.getElementById("namaTamu").textContent =
+    namaPenerima.trim();
+}
+
+/* SALIN NOMOR REKENING */
+function salinNomor(nomor) {
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    navigator.clipboard.writeText(nomor)
+      .then(function() {
+        alert("Nomor rekening berhasil disalin: " + nomor);
+      })
+      .catch(function() {
+        salinManual(nomor);
+      });
+
+  } else {
+    salinManual(nomor);
+  }
+
+}
+
+function salinManual(teks) {
+
+  const area = document.createElement("textarea");
+  area.value = teks;
+
+  document.body.appendChild(area);
+  area.select();
+
+  try {
+    document.execCommand("copy");
+    alert("Nomor rekening berhasil disalin: " + teks);
+  } catch (error) {
+    alert("Silakan salin nomor rekening: " + teks);
+  }
+
+  area.remove();
+
+}
+
+/* KIRIM UCAPAN VIA WHATSAPP */
 function kirimUcapan() {
-  const nama = document.getElementById("namaTamu").value.trim();
+
+  const nama = document.getElementById("namaPengirim").value.trim();
   const pesan = document.getElementById("pesanTamu").value.trim();
 
   if (!nama || !pesan) {
@@ -768,10 +836,86 @@ function kirimUcapan() {
     "Assalamualaikum, saya " + nama +
     ". Ucapan dan doa untuk Ilman & Yani: " + pesan;
 
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(teks),
-    "_blank"
-  );
+  const linkWhatsApp =
+    "https://wa.me/?text=" + encodeURIComponent(teks);
+
+  window.open(linkWhatsApp, "_blank");
+
 }
 
-</section>
+/* COUNTDOWN */
+const weddingDate =
+  new Date("2027-01-02T08:00:00+07:00").getTime();
+
+function updateCountdown() {
+
+  const now = new Date().getTime();
+  let distance = weddingDate - now;
+
+  if (distance < 0) distance = 0;
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance % (1000 * 60)) / 1000);
+
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* BINTANG JATUH */
+function createStar() {
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(star);
+
+  setTimeout(function() {
+    star.remove();
+  }, 9000);
+
+}
+
+/* BUNGA BERGUGURAN */
+function createFlower() {
+
+  const flower = document.createElement("div");
+
+  flower.className = "flower";
+
+  flower.textContent = ["🌸", "🌺", "🌼", "🌷"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.fontSize = (14 + Math.random() * 14) + "px";
+  flower.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+  document.body.appendChild(flower);
+
+  setTimeout(function() {
+    flower.remove();
+  }, 11000);
+
+}
+
+setInterval(createStar, 450);
+setInterval(createFlower, 900);
+
+</script>
+
+</body>
+</html>
