@@ -3,7 +3,9 @@
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
 <meta name="theme-color" content="#073d30">  
-<title>Ilman & Yani - Wedding Invitation</title>  <!-- WHATSAPP LINK PREVIEW -->  <meta property="og:type" content="website">  
+<title>Ilman & Yani - Wedding Invitation</title> 
+  <!-- WHATSAPP LINK PREVIEW -->  
+<meta property="og:type" content="website">  
 <meta property="og:site_name" content="Ilman & Yani">  
 <meta property="og:title" content="Undangan Pernikahan Ilman & Yani">  
 <meta property="og:description" content="Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari istimewa pernikahan Ilman & Yani.">  
@@ -84,22 +86,23 @@ body{
   z-index:-1;  
 }  
   
-/* PERPINDAHAN SLIDE */  
+/* PERPINDAHAN SLIDE */
+.slide.active:nth-of-type(1){animation-name:fromRight}  
 .slide.active{  
   display:flex;  
   animation:slideReveal 1.8s cubic-bezier(.22,.7,.2,1) both;  
 }  
   
-.slide.active:nth-of-type(2){animation-name:fromRight}  
-.slide.active:nth-of-type(3){animation-name:fromBottom}  
-.slide.active:nth-of-type(4){animation-name:fromLeft}  
-.slide.active:nth-of-type(5){animation-name:fromTop}  
-.slide.active:nth-of-type(6){animation-name:fromRight}  
-.slide.active:nth-of-type(7){animation-name:fromBottom}  
-.slide.active:nth-of-type(8){animation-name:fromLeft}  
-.slide.active:nth-of-type(9){animation-name:fromTop}  
-.slide.active:nth-of-type(10){animation-name:zoomIn}  
-.slide.active:nth-of-type(11){animation-name:fromleft}  
+.slide.active:nth-of-type(3){animation-name:fromRight}  
+.slide.active:nth-of-type(4){animation-name:fromBottom}  
+.slide.active:nth-of-type(5){animation-name:fromLeft}  
+.slide.active:nth-of-type(6){animation-name:fromTop}  
+.slide.active:nth-of-type(7){animation-name:fromRight}  
+.slide.active:nth-of-type(8){animation-name:fromBottom}  
+.slide.active:nth-of-type(9){animation-name:fromLeft}  
+.slide.active:nth-of-type(10){animation-name:fromTop}  
+.slide.active:nth-of-type(11){animation-name:zoomIn}  
+.slide.active:nth-of-type(12){animation-name:fromleft}  
 
   @keyframes slideReveal{  
   from{opacity:0;transform:scale(.92)}  
@@ -529,7 +532,15 @@ textarea{resize:vertical;min-height:100px}
   <audio id="musik" loop preload="auto">  
   <source src="Top Of T.mp3" type="audio/mpeg">  
 </audio>  
-  <!-- 1. SAMPUL PEMBUKA -->  
+  
+<!-- 1. SAMPUL PEMBUKA png-->  
+<section class="slide cover active">
+<img src="sampul-Ilman-Yani.png"
+       class="cover-png"
+       alt="Sampul Undangan Ilman dan Yani">
+
+</section>
+  <!-- 2. SAMPUL PEMBUKA -->  
   <section class="slide cover active">    
   <div class="small">THE WEDDING CELEBRATION</div>  
   <div class="ornament">❦</div>    
@@ -615,7 +626,7 @@ textarea{resize:vertical;min-height:100px}
     <div class="guest-place">Di Tempat</div>  
   </div>  <button onclick="bukaUndangan()">✧ BUKA UNDANGAN ✧</button>
 
-  <!-- 2. ucapan Do'a -->
+  <!-- 3. ucapan Do'a -->
   <div class="tap-hint">MOHON DOA RESTU & KEHADIRANNYA</div>  </section>  <!-- 2. SALAM PEMBUKA -->  <section class="slide">  
   <div class="small">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</div>  
   <div class="ornament">❦</div>  
@@ -632,7 +643,7 @@ textarea{resize:vertical;min-height:100px}
   </p>  
 </section>  
   
-  <!-- 3. AYAT SUCI AL-QURAN -->
+  <!-- 4. AYAT SUCI AL-QURAN -->
   <section class="slide">  
   <div class="small">AYAT SUCI AL-QURAN</div>  
   <div class="ornament">❦</div>  
@@ -646,7 +657,8 @@ textarea{resize:vertical;min-height:100px}
   <div class="small">MAHA BENAR ALLAH DENGAN SEGALA FIRMAN-NYA</div>  
 </section>  
   
-  <!-- 4. DOA PERNIKAHAN -->  <section class="slide">  
+  <!-- 5. DOA PERNIKAHAN --> 
+  <section class="slide">  
   <div class="small">DOA UNTUK KEDUA MEMPELAI</div>  
   <div class="ornament">❦</div>  
   <h1>Doa Pernikahan</h1>  
@@ -666,9 +678,7 @@ textarea{resize:vertical;min-height:100px}
     <h3>Aamiin Ya Rabbal 'Alamin.</h3>  
   </div>  
 
-
-
-<!-- 5. KISAH & HARAPAN -->
+<!-- 6. KISAH & HARAPAN -->
 <section class="slide">
   <div class="small">KISAH & HARAPAN</div><div class="ornament">❦</div>
   <h1 class="names">Dua Hati <span>Satu</span> Tujuan</h1><div class="line"></div>
@@ -682,7 +692,7 @@ textarea{resize:vertical;min-height:100px}
 </section>
 
 </section>  
-  <!-- 6y. HITUNG MUNDUR -->  <section class="slide">  
+  <!-- 7. HITUNG MUNDUR -->  <section class="slide">  
   <div class="small">SAVE THE DATE</div>  
   <div class="ornament">❦</div>  
   <h1>Menuju Hari Bahagia</h1>  
@@ -699,7 +709,7 @@ textarea{resize:vertical;min-height:100px}
     semoga acara kami berjalan dengan lancar.  
   </p>  
 </section>  
-  <!-- 7. ACARA -->  <section class="slide">  
+  <!-- 8. ACARA -->  <section class="slide">  
   <div class="small">RANGKAIAN ACARA</div>  
   <div class="ornament">❦</div>  
   <h1>Waktu & Acara</h1>  
@@ -714,7 +724,8 @@ textarea{resize:vertical;min-height:100px}
     <p>Pukul : 10:00</p>  
   </div>  
 </section>  
-  <!-- 8. LOKASI -->  <section class="slide">  
+  <!-- 9. LOKASI -->  
+  <section class="slide">  
   <div class="small">LOKASI ACARA</div>  
   <div class="ornament">❦</div>  
   <h1>Tempat Pernikahan</h1>  
@@ -734,7 +745,7 @@ textarea{resize:vertical;min-height:100px}
     </a>  
   </div>  
 </section>  
-  <!-- 9. HADIAH PERNIKAHAN -->  <section class="slide">  
+  <!-- 10. HADIAH PERNIKAHAN -->  <section class="slide">  
   <div class="small">TANDA KASIH</div>  
   <div class="ornament">❦</div>  
   <h1>Hadiah Pernikahan</h1>  
@@ -759,7 +770,7 @@ textarea{resize:vertical;min-height:100px}
   </div>  
 </section>  
   
-  <!-- 10. UCAPAN --> 
+  <!-- 11. UCAPAN --> 
   <section class="slide">  
   <div class="small">KIRIM DOA & UCAPAN</div>  
   <div class="ornament">❦</div>  
@@ -775,7 +786,7 @@ textarea{resize:vertical;min-height:100px}
   </div>  
 </section>  
   
-  <!-- 11. PENUTUP -->  
+  <!-- 12. PENUTUP -->  
   <section class="slide">  
   <div class="small">TERIMA KASIH</div>  
   <div class="ornament">❦</div>  
