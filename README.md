@@ -1,4 +1,4 @@
-<meta name="whatsapp:image" content="https://atlasdeghed-hub.github.io/undangan-Ilman-Yani/sampul-Ilman-Yani.png?v=4">
+<meta name="whatsapp:image-sampul-Ilman-Yani.png?v=4">
 
 <p align="center">
   <img src="sampul-Ilman-Yani.png" width="100%" alt="Undangan Ilman dan Yani">
