@@ -99,8 +99,9 @@ body{
 .slide.active:nth-of-type(8){animation-name:fromLeft}  
 .slide.active:nth-of-type(9){animation-name:fromTop}  
 .slide.active:nth-of-type(10){animation-name:zoomIn}  
-  
-@keyframes slideReveal{  
+.slide.active:nth-of-type(11){animation-name:fromleft}  
+
+  @keyframes slideReveal{  
   from{opacity:0;transform:scale(.92)}  
   to{opacity:1;transform:scale(1)}  
 }  
@@ -523,10 +524,17 @@ textarea{resize:vertical;min-height:100px}
     animation-delay:0ms!important;  
   }  
 }  
-</style>  </head>  <body>  <!-- MUSIK UNDANGAN -->  <audio id="musik" loop preload="auto">  
+</style>  </head>  <body>
+  <!-- MUSIK UNDANGAN --> 
+  <audio id="musik" loop preload="auto">  
   <source src="Top Of T.mp3" type="audio/mpeg">  
-</audio>  <!-- 1. SAMPUL PEMBUKA -->  <section class="slide cover active">    <div class="small">THE WEDDING CELEBRATION</div>  
-  <div class="ornament">❦</div>    <!-- ILUSTRASI PENGANTIN -->    <svg class="couple-art" viewBox="0 0 340 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi pasangan pengantin">  
+</audio>  
+  <!-- 1. SAMPUL PEMBUKA -->  
+  <section class="slide cover active">    
+  <div class="small">THE WEDDING CELEBRATION</div>  
+  <div class="ornament">❦</div>    
+    <!-- ILUSTRASI PENGANTIN -->  
+    <svg class="couple-art" viewBox="0 0 340 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi pasangan pengantin">  
     <defs>  
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">  
         <stop offset="0" stop-color="#fff0b9"/>  
@@ -607,6 +615,7 @@ textarea{resize:vertical;min-height:100px}
     <div class="guest-place">Di Tempat</div>  
   </div>  <button onclick="bukaUndangan()">✧ BUKA UNDANGAN ✧</button>
 
+  <!-- 2. ucapan Do'a -->
   <div class="tap-hint">MOHON DOA RESTU & KEHADIRANNYA</div>  </section>  <!-- 2. SALAM PEMBUKA -->  <section class="slide">  
   <div class="small">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</div>  
   <div class="ornament">❦</div>  
@@ -621,7 +630,10 @@ textarea{resize:vertical;min-height:100px}
     Merupakan suatu kehormatan dan kebahagiaan bagi kami  
     apabila Bapak/Ibu/Saudara/i berkenan hadir.  
   </p>  
-</section>  <!-- 3. AYAT SUCI AL-QURAN -->  <section class="slide">  
+</section>  
+  
+  <!-- 3. AYAT SUCI AL-QURAN -->
+  <section class="slide">  
   <div class="small">AYAT SUCI AL-QURAN</div>  
   <div class="ornament">❦</div>  
   <h2>QS. Ar-Rum: 21</h2>  
@@ -632,7 +644,9 @@ textarea{resize:vertical;min-height:100px}
     di antaramu rasa kasih dan sayang."  
   </p>  
   <div class="small">MAHA BENAR ALLAH DENGAN SEGALA FIRMAN-NYA</div>  
-</section>  <!-- 4. DOA PERNIKAHAN -->  <section class="slide">  
+</section>  
+  
+  <!-- 4. DOA PERNIKAHAN -->  <section class="slide">  
   <div class="small">DOA UNTUK KEDUA MEMPELAI</div>  
   <div class="ornament">❦</div>  
   <h1>Doa Pernikahan</h1>  
@@ -651,7 +665,24 @@ textarea{resize:vertical;min-height:100px}
     </p>  
     <h3>Aamiin Ya Rabbal 'Alamin.</h3>  
   </div>  
-</section>  <!-- 5. HITUNG MUNDUR -->  <section class="slide">  
+
+
+
+<!-- 5. KISAH & HARAPAN -->
+<section class="slide">
+  <div class="small">KISAH & HARAPAN</div><div class="ornament">❦</div>
+  <h1 class="names">Dua Hati <span>Satu</span> Tujuan</h1><div class="line"></div>
+  <div class="card">
+    <p>Setiap perjalanan memiliki cerita, dan setiap pertemuan menyimpan makna.</p>
+    <p>Dengan izin Allah SWT, hari istimewa ini menjadi awal perjalanan baru untuk saling menjaga, menguatkan, dan berjalan bersama dalam cinta serta kebaikan.</p>
+    <p>Semoga langkah kami senantiasa diberkahi, dipenuhi kesabaran, dan dilimpahi kebahagiaan.</p>
+    <div class="ornament">♡</div>
+    <h3>Ilman & Yani</h3>
+  </div>
+</section>
+
+</section>  
+  <!-- 6y. HITUNG MUNDUR -->  <section class="slide">  
   <div class="small">SAVE THE DATE</div>  
   <div class="ornament">❦</div>  
   <h1>Menuju Hari Bahagia</h1>  
@@ -667,7 +698,8 @@ textarea{resize:vertical;min-height:100px}
     Dengan memohon ridha Allah SWT,  
     semoga acara kami berjalan dengan lancar.  
   </p>  
-</section>  <!-- 6. ACARA -->  <section class="slide">  
+</section>  
+  <!-- 7. ACARA -->  <section class="slide">  
   <div class="small">RANGKAIAN ACARA</div>  
   <div class="ornament">❦</div>  
   <h1>Waktu & Acara</h1>  
@@ -681,7 +713,8 @@ textarea{resize:vertical;min-height:100px}
     <p>Sabtu, 2 Januari 2027</p>  
     <p>Pukul : 10:00</p>  
   </div>  
-</section>  <!-- 7. LOKASI -->  <section class="slide">  
+</section>  
+  <!-- 8. LOKASI -->  <section class="slide">  
   <div class="small">LOKASI ACARA</div>  
   <div class="ornament">❦</div>  
   <h1>Tempat Pernikahan</h1>  
@@ -700,7 +733,8 @@ textarea{resize:vertical;min-height:100px}
       BUKA GOOGLE MAPS  
     </a>  
   </div>  
-</section>  <!-- 8. HADIAH PERNIKAHAN -->  <section class="slide">  
+</section>  
+  <!-- 9. HADIAH PERNIKAHAN -->  <section class="slide">  
   <div class="small">TANDA KASIH</div>  
   <div class="ornament">❦</div>  
   <h1>Hadiah Pernikahan</h1>  
@@ -723,7 +757,10 @@ textarea{resize:vertical;min-height:100px}
       dan tanda kasih yang diberikan.  
     </p>  
   </div>  
-</section>  <!-- 9. UCAPAN -->  <section class="slide">  
+</section>  
+  
+  <!-- 10. UCAPAN --> 
+  <section class="slide">  
   <div class="small">KIRIM DOA & UCAPAN</div>  
   <div class="ornament">❦</div>  
   <h1>Ucapan untuk Mempelai</h1>  
@@ -736,7 +773,10 @@ textarea{resize:vertical;min-height:100px}
       KIRIM UCAPAN VIA WHATSAPP  
     </button>  
   </div>  
-</section>  <!-- 10. PENUTUP -->  <section class="slide">  
+</section>  
+  
+  <!-- 11. PENUTUP -->  
+  <section class="slide">  
   <div class="small">TERIMA KASIH</div>  
   <div class="ornament">❦</div>  
   <h1 class="names">Ilman & Yani</h1>  
@@ -754,7 +794,10 @@ textarea{resize:vertical;min-height:100px}
   <h2>Wassalamualaikum Warahmatullahi Wabarakatuh</h2>  
   <div class="line"></div>  
   <div class="small">2 JANUARI 2027</div>  
-</section>  <!-- NAVIGASI -->  <div class="navigation">  
+</section>  
+  
+  <!-- NAVIGASI -->  
+  <div class="navigation">  
   <button onclick="prevSlide()">KEMBALI</button>  
   <span class="page-number" id="pageNumber">1 / 10</span>  
   <button onclick="nextSlide()">LANJUT</button>  
@@ -782,7 +825,7 @@ function prevSlide() {
 }  
   
 /* BUKA UNDANGAN DAN PUTAR MUSIK */  
-function bukaUndangan() {  
+function slide() {  
   const musik = document.getElementById("musik");  
   musik.volume = 0.7;  
   
