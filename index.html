@@ -522,6 +522,29 @@ textarea{resize:vertical;min-height:100px}
     animation-delay:0ms!important
   }
 }
+  
+/* ANIMASI SAMPUL PNG LEBIH LAMBAT DAN HALUS */
+.png-cover{
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 2.5s ease, visibility 2.5s ease;
+}
+
+.png-cover.active{
+  display:block;
+  opacity:1;
+  visibility:visible;
+}
+
+.png-cover img{
+  transform:scale(1.04);
+  transition:transform 4s ease;
+}
+
+.png-cover.active img{
+  transform:scale(1);
+}
+
 </style>
 </head>
 
@@ -802,7 +825,7 @@ function showSlide(n) {
   slides[currentSlide].classList.add("active");
 
   pageNumber.textContent =
-    (currentSlide + 1) + " / " + slides.length;
+    (currentSlide + 1) + " / " + slides.length; 2500
 }
 
 /* LANJUT KE SLIDE BERIKUTNYA */
