@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,6 +14,7 @@
 <meta property="og:image" content="https://atlasdeghed-hub.github.io/undangan-Ilman-Yani/sampul-ilman-yani.png?v=5">
 <meta property="og:image:alt" content="Ilustrasi pengantin Ilman dan Yani">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 :root{--emerald:#073d30;--deep:#03291f;--green:#145b43;--gold:#d6b46e;--lightgold:#f1dfad;--cream:#fff9ec;--ink:#59462d}
@@ -80,11 +82,16 @@ input:focus,textarea:focus{border-color:#176047;box-shadow:0 0 0 3px #17604720}t
 .image-cover::before,.image-cover::after{display:none}
 .image-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .image-cover .image-open{position:absolute;left:18%;top:73%;width:64%;height:7%;margin:0;padding:0;opacity:0;z-index:10;border:0;background:transparent;box-shadow:none}
+
+/* Navigasi disembunyikan saat sampul masih aktif */
+.cover.active ~ .navigation{display:none}
+
 @media(max-height:740px){.cover{padding-top:24px;padding-bottom:85px}.cover .names{margin:5px 0}.cover .ornament{margin:0}.cover .guest{padding:8px 15px;margin:4px 0}.couple-art{width:min(65vw,230px)}}
 @media(max-width:480px){.slide{padding-left:18px;padding-right:18px}p{font-size:17px}h1{font-size:29px}.couple-art{width:min(76vw,270px)}}
 @media(prefers-reduced-motion:reduce){.slide.active,.slide.active *{animation-duration:.01ms!important;animation-delay:0ms!important}}
 </style>
 </head>
+
 <body>
 <audio id="musik" loop preload="auto"><source src="./Top%20Of%20T.mp3" type="audio/mpeg"></audio>
 
@@ -118,18 +125,17 @@ input:focus,textarea:focus{border-color:#176047;box-shadow:0 0 0 3px #17604720}t
   <div class="tap-hint">MOHON DOA RESTU & KEHADIRANNYA</div>
 </section>
 
-<!-- 3. SALAM PEMBUKA -->
+<!-- 2. SALAM PEMBUKA -->
 <section class="slide"><div class="small">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</div><div class="ornament">❦</div><h2>Dengan Memohon Rahmat dan Ridho Allah SWT</h2><p>Dengan penuh rasa syukur, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami.</p><h1 class="names">Ilman <span>&</span> Yani</h1><p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p></section>
 
-<!-- 4. AYAT SUCI -->
+<!-- 3. AYAT SUCI -->
 <section class="slide"><div class="small">AYAT SUCI AL-QURAN</div><div class="ornament">❦</div><h2>QS. Ar-Rum: 21</h2><p>"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."</p><div class="small">MAHA BENAR ALLAH DENGAN SEGALA FIRMAN-NYA</div></section>
 
-<!-- 5. DOA PERNIKAHAN -->
+<!-- 4. DOA PERNIKAHAN -->
 <section class="slide"><div class="small">DOA UNTUK KEDUA MEMPELAI</div><div class="ornament">❦</div><h1>Doa Pernikahan</h1><div class="line"></div><div class="card"><p>Ya Allah, limpahkanlah keberkahan kepada pernikahan Ilman dan Yani.</p><p>Jadikanlah rumah tangga mereka keluarga yang sakinah, mawaddah, dan rahmah. Satukanlah hati mereka dalam cinta dan ketaatan kepada-Mu.</p><p>Berikan kesabaran dalam menghadapi ujian, kelapangan rezeki, kesehatan, serta keturunan yang saleh dan salehah.</p><h3>Aamiin Ya Rabbal 'Alamin.</h3></div></section>
 
 <!-- 5. HARAPAN DAN CINTA -->
 <section class="slide"><div class="small">HARAPAN DAN CINTA</div><div class="ornament">❦</div><h1>Harapan dan Cinta</h1><div class="line"></div><div class="card"><p>Hari ini dua hati menyatukan langkah, membangun keluarga dengan cinta, kesetiaan, dan keimanan.</p><p>Semoga setiap hari dipenuhi rasa syukur, setiap perbedaan menjadi kekuatan, dan setiap ujian mendekatkan kami kepada Allah SWT.</p><h2>Sakinah • Mawaddah • Rahmah</h2></div><div class="ornament">✧</div></section>
-
 
 <!-- 6. HITUNG MUNDUR -->
 <section class="slide"><div class="small">SAVE THE DATE</div><div class="ornament">❦</div><h1>Menuju Hari Bahagia</h1><div class="line"></div><h2>Sabtu, 2 Januari 2027</h2><div class="countdown"><div><strong id="days">0</strong><span>Hari</span></div><div><strong id="hours">0</strong><span>Jam</span></div><div><strong id="minutes">0</strong><span>Menit</span></div><div><strong id="seconds">0</strong><span>Detik</span></div></div><p>Dengan memohon ridha Allah SWT, semoga acara kami berjalan dengan lancar.</p></section>
@@ -182,15 +188,17 @@ function mulaiMusik() {
   }
 }
 
-/* Buka undangan dari sampul dan putar musik */
+/* Sampul hanya dibuka melalui tombol BUKA UNDANGAN */
 function bukaUndangan() {
   mulaiMusik();
   showSlide(1);
 }
 
-/* Ketuk area slide untuk lanjut; kontrol dan tautan dikecualikan */
+/* Ketuk area slide 2–11 untuk lanjut.
+   Sampul tidak merespons ketukan di area kosong. */
 slides.forEach(function(slide) {
   slide.addEventListener("click", function(event) {
+    if (slide.classList.contains("cover")) return;
     if (event.target.closest("button,a,input,textarea")) return;
     nextSlide();
   });
@@ -208,7 +216,9 @@ function salinNomor(nomor) {
     navigator.clipboard.writeText(nomor).then(function() {
       alert("Nomor rekening berhasil disalin: " + nomor);
     }).catch(function() { salinManual(nomor); });
-  } else { salinManual(nomor); }
+  } else {
+    salinManual(nomor);
+  }
 }
 
 function salinManual(teks) {
@@ -228,25 +238,35 @@ function salinManual(teks) {
 function kirimUcapan() {
   const nama = document.getElementById("namaPengirim").value.trim();
   const pesan = document.getElementById("pesanTamu").value.trim();
+
   if (!nama || !pesan) {
     alert("Mohon isi nama dan ucapan terlebih dahulu.");
     return;
   }
+
   const teks = "Assalamualaikum, saya " + nama +
     ". Ucapan dan doa untuk Ilman & Yani: " + pesan;
+
   window.open("https://wa.me/?text=" + encodeURIComponent(teks), "_blank");
 }
 
 /* Countdown pernikahan */
 const weddingDate = new Date("2027-01-02T08:00:00+07:00").getTime();
+
 function updateCountdown() {
   let distance = weddingDate - new Date().getTime();
   if (distance < 0) distance = 0;
-  document.getElementById("days").textContent = Math.floor(distance / 86400000);
-  document.getElementById("hours").textContent = Math.floor((distance % 86400000) / 3600000);
-  document.getElementById("minutes").textContent = Math.floor((distance % 3600000) / 60000);
-  document.getElementById("seconds").textContent = Math.floor((distance % 60000) / 1000);
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+  document.getElementById("hours").textContent =
+    Math.floor((distance % 86400000) / 3600000);
+  document.getElementById("minutes").textContent =
+    Math.floor((distance % 3600000) / 60000);
+  document.getElementById("seconds").textContent =
+    Math.floor((distance % 60000) / 1000);
 }
+
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
@@ -265,15 +285,17 @@ function createStar() {
 function createFlower() {
   const flower = document.createElement("div");
   flower.className = "flower";
-  flower.textContent = ["🌸", "🌺", "🌼", "🌷"][Math.floor(Math.random() * 4)];
+  flower.textContent =
+    ["🌸", "🌺", "🌼", "🌷"][Math.floor(Math.random() * 4)];
   flower.style.left = Math.random() * 100 + "vw";
   flower.style.fontSize = (14 + Math.random() * 14) + "px";
   flower.style.animationDuration = (12 + Math.random() * 4) + "s";
   document.body.appendChild(flower);
   setTimeout(function() { flower.remove(); }, 17000);
 }
+
 setInterval(createStar, 1100);
 setInterval(createFlower, 1500);
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                             </html>
+</html>
