@@ -1,4 +1,4 @@
-#sampul.ilman-yani.png
+sampul.ilman-yani.png
 
 <p align="center">
   <img src="sampul-Ilman-Yani.png" width="100%" alt="Undangan Ilman dan Yani">
